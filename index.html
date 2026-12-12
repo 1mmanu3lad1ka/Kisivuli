@@ -240,6 +240,12 @@
   .reveal.visible { opacity: 1; transform: none; }
   @keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: none; } }
 
+  .project-shot { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: top; border-radius: 0.6rem; border: 1px solid var(--border); margin-bottom: 1rem; }
+  .wa-float { position: fixed; right: 1.5rem; bottom: 1.5rem; z-index: 90; display: inline-flex; align-items: center; gap: 0.5rem; background: #25D366; color: #000; font-weight: 600; font-size: 0.9rem; padding: 0.75rem 1.1rem; border-radius: 2rem; text-decoration: none; box-shadow: 0 8px 24px rgba(0,0,0,0.35); transition: transform 0.25s; }
+  .wa-float:hover { transform: translateY(-3px); }
+  .wa-float svg { width: 20px; height: 20px; flex-shrink: 0; }
+  @media (max-width: 600px) { .wa-float { padding: 0.85rem; right: 1rem; bottom: 1rem; } .wa-float span { display: none; } }
+
   ::-webkit-scrollbar { width: 4px; }
   ::-webkit-scrollbar-track { background: var(--bg); }
   ::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 2px; }
@@ -277,6 +283,7 @@
   <ul class="nav-links">
     <li><a href="#about">About</a></li>
     <li><a href="#skills">Skills</a></li>
+    <li><a href="#services">Services</a></li>
     <li><a href="#projects">Projects</a></li>
     <li><a href="#experience">Experience</a></li>
     <li><a href="#contact">Contact</a></li>
@@ -365,14 +372,29 @@
   </div>
 </section>
 
+<section id="services" style="padding-top:5rem;">
+  <div class="section-tag">Hire Me For</div>
+  <h2>Services</h2>
+  <p class="section-desc">What I can do for you, whether you are an NGO, a small business or an individual.</p>
+  <div class="certs-grid">
+    <div class="cert-card reveal"><div class="cert-icon">💻</div><div class="cert-info"><h4>Websites for NGOs & small businesses</h4><p>Design, build, domain, hosting and updates, accessible on any device</p></div></div>
+    <div class="cert-card reveal"><div class="cert-icon">♿</div><div class="cert-info"><h4>Website accessibility reviews</h4><p>Check that your site works for people with disabilities, and fix what doesn't</p></div></div>
+    <div class="cert-card reveal"><div class="cert-icon">🖥️</div><div class="cert-info"><h4>ICT support</h4><p>Troubleshooting, software setup and help for staff, on site or remote</p></div></div>
+    <div class="cert-card reveal"><div class="cert-icon">🔧</div><div class="cert-info"><h4>Hardware repair</h4><p>Computer repair, upgrades and preventive maintenance</p></div></div>
+    <div class="cert-card reveal"><div class="cert-icon">🌐</div><div class="cert-info"><h4>Network setup</h4><p>LAN cabling, routers, switches and Wi-Fi for offices and homes</p></div></div>
+    <div class="cert-card reveal"><div class="cert-icon">🔐</div><div class="cert-info"><h4>Cybersecurity basics</h4><p>Antivirus, firewalls, backups and safe-use tips for your team</p></div></div>
+  </div>
+</section>
+
 <section id="projects" style="padding-top:5rem;">
   <div class="section-tag">Recent Work</div>
   <h2>Projects</h2>
   <p class="section-desc">Websites I have built for organisations in Bungoma County, designed so that everyone can use them, including people who use screen readers, keyboards or slow connections.</p>
   <div class="skills-grid">
-    <div class="skill-card reveal"><div class="skill-icon">♿</div><div class="timeline-meta">Live · 2026</div><h3>Disability Empowerment Network website</h3><p>Won by tender: designed, built, hosted and launched the full website of this disability-led NGO. Text-to-speech, font-size control, high-contrast mode, keyboard navigation, English and Swahili toggle, and a Decap CMS editor so staff update content themselves. Built to WCAG 2.1 AA.</p><p style="margin-top:0.8rem;"><a href="https://www.disabilityempowermentnetwork.org" rel="noopener" style="color:var(--accent);">Visit the live site →</a></p></div>
+    <div class="skill-card reveal"><img class="project-shot" src="den-site.jpg" alt="Home page of the Disability Empowerment Network website, with its accessibility toolbar, logo and the heading A community where every voice counts, including yours" loading="lazy" width="800" height="443"><div class="timeline-meta">Live · 2026</div><h3>Disability Empowerment Network website</h3><p>Won by tender: designed, built, hosted and launched the full website of this disability-led NGO. Text-to-speech, font-size control, high-contrast mode, keyboard navigation, English and Swahili toggle, and a Decap CMS editor so staff update content themselves. Built to WCAG 2.1 AA.</p><p style="margin-top:0.8rem;"><a href="https://www.disabilityempowermentnetwork.org" rel="noopener" style="color:var(--accent);">Visit the live site →</a></p></div>
     <div class="skill-card reveal"><div class="skill-icon">🌍</div><div class="timeline-meta">Built · 2026</div><h3>Uwezo Access website</h3><p>Bilingual English and Swahili website for an inclusion NGO serving Bungoma County, with an Easy Read mode, screen-reader support, an accessible contact form and an accessibility statement. All graphics drawn in code so it loads fast on low-bandwidth connections.</p></div>
     <div class="skill-card reveal"><div class="skill-icon">✅</div><div class="timeline-meta">In progress</div><h3>Website accessibility checklist</h3><p>A plain-language checklist that helps NGOs and small businesses check whether their website works for people with disabilities, drawn from my NGO projects. Get in touch for an accessibility review of your site in the meantime.</p></div>
+    <div class="skill-card reveal"><div class="skill-icon">🏥</div><div class="timeline-meta">Hospital website · 2026</div><h3>Hopkins Crescent Hospital appointment booking</h3><p>A book-an-appointment section for the website of Hopkins Crescent Hospital in Bungoma, so patients can request a visit online instead of calling or queuing at the front desk.</p></div>
   </div>
 </section>
 
@@ -487,6 +509,8 @@
   <p>Immanuel Kisivuli · ICT Professional · Kenya</p>
   <p style="font-size:0.78rem; color:var(--muted);">Flexible & ready for any computer-related project</p>
 </footer>
+
+<a class="wa-float" href="https://wa.me/254703396030?text=Hello%20Immanuel%2C%20I%20found%20you%20on%20your%20portfolio." target="_blank" rel="noopener" aria-label="Chat with Immanuel on WhatsApp (opens in a new tab)"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg><span>WhatsApp</span></a>
 
 <script>
   const cursor = document.getElementById('cursor');
