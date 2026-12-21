@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Salon template</title>
+<meta name="claude:search" content="A sample website template for a hair salon or barber shop, with an arched portrait illustration where flowing hair lines draw themselves and golden scissors snip, a large outlined marquee of services, a price list with tabs and animated underlines, and a booking form to pick a service, stylist, day and time with a live total. Near-black, blush pink and champagne gold with a high-contrast fashion serif. Also called a beauty parlour or barbershop site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;1,6..96,500&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:var(--bg);color:var(--ink);overflow-x:clip}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:300;opacity:.045;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+a{color:inherit}button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px;border-radius:8px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 22px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:8px;z-index:400}.skip:focus{left:8px}
+.pbar{position:fixed;top:0;left:0;height:3px;width:100%;background:var(--acc);transform:scaleX(0);transform-origin:left;z-index:200}
+section{padding:110px 0}
+.rv{opacity:0;transform:translateY(36px);filter:blur(6px);transition:opacity 1s,transform 1s cubic-bezier(.2,.8,.2,1),filter 1s}
+.rv.in{opacity:1;transform:none;filter:none}
+.in1{opacity:0;transform:translateY(26px);filter:blur(8px);animation:rise 1s cubic-bezier(.2,.9,.2,1) forwards}
+@keyframes rise{to{opacity:1;transform:none;filter:none}}
+.mark{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-weight:700}
+.mark i{width:34px;height:34px;border-radius:11px;background:var(--acc);display:grid;place-items:center;flex:none}
+.mark i::before{content:"";width:12px;height:12px;border-radius:4px;background:var(--bg);transform:rotate(45deg)}
+.mark small{font-weight:500;opacity:.7;font-size:.8em}
+.credit{font-size:14px;opacity:.8}
+.credit a{color:inherit}
+.ok{min-height:1.5em;font-weight:700}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv,.in1{opacity:1!important;transform:none!important;filter:none!important}}
+
+:root{color-scheme:dark;--bg:#151213;--bg2:#1e1a1b;--ink:#f6eee9;--mut:#b8aca7;--acc:#efb8b0;--gold:#d8b98c;--line:rgba(246,238,233,.14)}
+body{font:16.5px/1.65 Jost,system-ui,sans-serif}
+h1,h2,h3{font-family:"Bodoni Moda",Didot,serif;font-weight:500;line-height:1.02;margin:0 0 .35em}
+h1{font-size:clamp(50px,8vw,120px)}h2{font-size:clamp(38px,5vw,66px)}h3{font-size:24px}
+h1 i,h2 i{color:var(--acc)}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:54px;padding:0 30px;border-radius:999px;border:0;font-weight:500;letter-spacing:.02em;text-decoration:none;transition:background .3s,color .3s,box-shadow .3s}
+.btn.a{background:var(--acc);color:#2a1715}.btn.a:hover{background:#fff;box-shadow:0 18px 40px -14px rgba(239,184,176,.7)}
+.btn.o{color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}.btn.o:hover{box-shadow:inset 0 0 0 1px var(--ink)}
+header{position:fixed;inset:0 0 auto;z-index:100;transition:background .4s}
+header.sc{background:rgba(21,18,19,.9);backdrop-filter:blur(12px);box-shadow:0 1px 0 var(--line)}
+.nav{display:flex;align-items:center;gap:18px;height:78px}
+.nav ul{display:flex;gap:4px;list-style:none;margin:0 0 0 auto;padding:0}
+.nav ul a{display:block;padding:10px 14px;text-decoration:none;color:var(--mut)}.nav ul a:hover{color:var(--ink)}
+@media(max-width:820px){.nav ul{display:none}.nav .btn{margin-left:auto;padding:0 20px}}
+.hero{padding:130px 0 70px;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;align-items:center}
+.hero p{color:var(--mut);font-size:19px;max-width:36ch}
+.ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.arch{position:relative;aspect-ratio:.8;border-radius:400px 400px 24px 24px;overflow:hidden;background:linear-gradient(170deg,#3a2a2b,#1e1a1b);box-shadow:inset 0 0 0 1px var(--line);max-width:460px;width:100%;justify-self:center}
+.arch svg{position:absolute;inset:0;width:100%;height:100%}
+.hair path{stroke-dasharray:900;stroke-dashoffset:900;animation:hd 3s cubic-bezier(.6,.1,.2,1) .4s forwards}
+.hair path:nth-child(2){animation-delay:.6s}.hair path:nth-child(3){animation-delay:.8s}.hair path:nth-child(4){animation-delay:1s}
+@keyframes hd{to{stroke-dashoffset:0}}
+.flow{animation:fl 6s ease-in-out infinite;transform-origin:250px 200px}@keyframes fl{50%{transform:skewX(-3deg) translateX(6px)}}
+.sc1{transform-origin:330px 470px;animation:snip 1.6s ease-in-out infinite}
+.sc2{transform-origin:330px 470px;animation:snip2 1.6s ease-in-out infinite}
+@keyframes snip{50%{transform:rotate(-14deg)}}@keyframes snip2{50%{transform:rotate(14deg)}}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.arch{max-width:340px}}
+.mq{border-block:1px solid var(--line);overflow:hidden;white-space:nowrap;padding:22px 0}
+.mq div{display:inline-flex;animation:mq 34s linear infinite}
+.mq span{font:italic 500 clamp(34px,5vw,64px)/1 "Bodoni Moda",serif;padding-right:40px}
+.mq span:nth-child(even){color:transparent;-webkit-text-stroke:1px var(--acc)}
+@keyframes mq{to{transform:translateX(-50%)}}
+.sh{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:34px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tabs button{min-height:46px;padding:0 20px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--ink);transition:all .3s}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg)}
+.prices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 56px}
+@media(max-width:760px){.prices{grid-template-columns:1fr}}
+.pr{display:grid;grid-template-columns:auto minmax(20px,1fr) auto;gap:12px;align-items:baseline;padding:20px 0;border-bottom:1px solid var(--line);position:relative;animation:rise .5s both}
+.pr::after{content:"";position:absolute;left:0;bottom:-1px;height:1px;width:100%;background:var(--acc);transform:scaleX(0);transform-origin:left;transition:transform .5s cubic-bezier(.7,0,.2,1)}
+.pr:hover::after{transform:none}
+.pr h3{margin:0;font-size:22px}
+.pr i{border-bottom:1px dotted var(--line);transform:translateY(-6px)}
+.pr b{font:500 22px "Bodoni Moda",serif;color:var(--gold)}
+.pr small{grid-column:1/-1;color:var(--mut)}
+.book{background:var(--bg2)}
+.book .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:48px;align-items:start}
+@media(max-width:900px){.book .wrap{grid-template-columns:1fr}}
+.panel{background:var(--bg);border-radius:30px;padding:clamp(22px,4vw,38px);border:1px solid var(--line);display:grid;gap:22px}
+.panel h3{font-size:20px;margin:0 0 10px;font-family:Jost,sans-serif;font-weight:500;color:var(--mut)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chips label{position:relative}
+.chips input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.chips span{display:inline-grid;place-items:center;min-height:46px;padding:0 18px;border-radius:999px;border:1px solid var(--line);transition:all .3s;text-align:center}
+.chips input:checked+span{background:var(--acc);color:#2a1715;border-color:var(--acc)}
+.chips input:focus-visible+span{outline:3px solid var(--acc);outline-offset:2px}
+.chips input:disabled+span{opacity:.3;text-decoration:line-through}
+.sty{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.sty span{flex-direction:column;border-radius:20px!important;padding:14px 8px!important;min-height:120px!important;gap:6px}
+.sty svg{width:54px;height:54px}
+.sum{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;padding-top:18px;border-top:1px solid var(--line)}
+.sum b{font:500 26px "Bodoni Moda",serif}
+.two input{font:16px Jost,sans-serif;min-height:52px;padding:0 16px;border-radius:14px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);width:100%}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.two label{display:grid;gap:6px;color:var(--mut)}
+.two input:focus{outline:none;border-color:var(--acc)}
+footer{padding:56px 0 30px}
+footer .wrap{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="pbar" id="pbar" aria-hidden="true"></div>
+
+<header><div class="wrap nav">
+<a class="mark" href="#top"><i aria-hidden="true"></i>Salon <small>&amp; barber</small></a>
+<ul><li><a href="#prices">Prices</a></li><li><a href="#book">Book</a></li></ul>
+<a class="btn a mag" href="#book">Book a chair</a>
+</div></header>
+<main id="main">
+<div class="hero" id="top"><div class="wrap">
+<div>
+<h1 class="in1">Look sharp, <i>feel</i> good</h1>
+<p class="in1" style="animation-delay:.12s">Cuts, colour, braids, beard care and nails by stylists who listen. Walk in or book your chair in a minute.</p>
+<div class="ctas in1" style="animation-delay:.24s"><a class="btn a mag" href="#book">Book a chair</a><a class="btn o" href="#prices">See prices</a></div>
+</div>
+<div class="arch in1" style="animation-delay:.15s" aria-hidden="true">
+<svg viewBox="0 0 500 620" preserveAspectRatio="xMidYMid slice">
+<circle cx="250" cy="250" r="190" fill="#efb8b0" opacity=".12"/>
+<path d="M190 560 C190 470 200 420 250 400 C300 420 310 470 310 560Z" fill="#2c2223"/>
+<ellipse cx="250" cy="300" rx="82" ry="104" fill="#7b4b36"/>
+<g class="flow"><path d="M160 300 C150 180 200 130 255 130 C320 130 360 190 345 300 C340 250 320 205 255 200 C200 205 175 250 160 300Z" fill="#1a1112"/></g>
+<g class="hair" fill="none" stroke="#efb8b0" stroke-width="2" stroke-linecap="round" opacity=".8"><path d="M170 250 C190 160 300 140 340 230"/><path d="M180 270 C200 190 290 170 330 250"/><path d="M200 220 C230 170 290 170 320 210"/><path d="M168 300 C150 360 170 420 150 480"/></g>
+<circle cx="225" cy="300" r="5" fill="#1a1112"/><circle cx="275" cy="300" r="5" fill="#1a1112"/><path d="M232 345 Q250 356 268 345" stroke="#3a1f16" stroke-width="4" fill="none" stroke-linecap="round"/>
+<g><g class="sc1"><path d="M330 470 L430 400" stroke="#d8b98c" stroke-width="7" stroke-linecap="round"/><circle cx="318" cy="482" r="16" fill="none" stroke="#d8b98c" stroke-width="6"/></g><g class="sc2"><path d="M330 470 L430 540" stroke="#d8b98c" stroke-width="7" stroke-linecap="round"/><circle cx="318" cy="458" r="16" fill="none" stroke="#d8b98c" stroke-width="6"/></g></g>
+</svg>
+</div>
+</div></div>
+<div class="mq" aria-hidden="true"><div id="mq"></div></div>
+
+<section id="prices"><div class="wrap">
+<div class="sh rv"><h2>Our <i>prices</i></h2><div class="tabs" role="tablist" id="tabs" aria-label="Service groups"></div></div>
+<div class="prices" id="plist" role="tabpanel"></div>
+</div></section>
+
+<section class="book" id="book"><div class="wrap">
+<div class="rv"><h2>Book your <i>chair</i></h2><p style="color:var(--mut)">Pick a service, a stylist and a time. You will get a reminder by SMS, and you can move your booking up to two hours before.</p></div>
+<form class="panel rv" id="bf" novalidate>
+<fieldset style="border:0;margin:0;padding:0"><legend><h3>Service</h3></legend><div class="chips" id="sv"></div></fieldset>
+<fieldset style="border:0;margin:0;padding:0"><legend><h3>Stylist</h3></legend><div class="chips sty" id="sy"></div></fieldset>
+<fieldset style="border:0;margin:0;padding:0"><legend><h3>Day</h3></legend><div class="chips" id="dy"></div></fieldset>
+<fieldset style="border:0;margin:0;padding:0"><legend><h3>Time</h3></legend><div class="chips" id="tm"></div></fieldset>
+<div class="two"><label for="bn">Name<input id="bn" autocomplete="name"></label><label for="bp">Phone<input id="bp" type="tel" autocomplete="tel" inputmode="tel"></label></div>
+<div class="sum"><div><span style="color:var(--mut)" id="sumT">Choose a service</span><br><b id="sumP">KES 0</b></div><button class="btn a mag" type="submit">Confirm booking</button></div>
+<p class="ok" id="bok" role="status" style="margin:0"></p>
+</form>
+</div></section>
+</main>
+<footer><div class="wrap"><div><b style="font:500 28px 'Bodoni Moda',serif">Salon</b><p style="color:var(--mut);margin:4px 0 0">Open every day, 8 AM to 8 PM</p></div><p class="credit">Sample salon template with placeholder content. Designed and built by <a href="https://1mmanu3lad1ka.github.io/Kisivuli/">Kisivuli Immanuel Adika</a>.</p></div></footer>
+
+<script>
+{
+
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');e.target.dispatchEvent(new Event('seen'));io.unobserve(e.target)}}),{threshold:.15});
+const watch=()=>$$('.rv:not(.in)').forEach(el=>io.observe(el));
+{const pb=$('#pbar'),hd=document.querySelector('header');const onS=()=>{const m=document.documentElement.scrollHeight-innerHeight;if(pb)pb.style.transform=`scaleX(${m>0?scrollY/m:0})`;hd?.classList.toggle('sc',scrollY>30)};addEventListener('scroll',onS,{passive:true});onS()}
+if(!RM&&matchMedia('(hover:hover)').matches){document.addEventListener('pointermove',e=>{const m=e.target.closest('.mag');$$('.mag').forEach(x=>{if(x!=m)x.style.transform=''});if(m){const r=m.getBoundingClientRect();m.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.2}px,${(e.clientY-r.top-r.height/2)*.28}px)`}})}
+const count=(el,n,suf='')=>{if(RM){el.textContent=n.toLocaleString()+suf;return}const t0=performance.now(),d=1600;const f=t=>{const p=Math.min(1,Math.max(0,(t-t0)/d)),e=1-Math.pow(1-p,4);el.textContent=Math.round(n*e).toLocaleString()+(p==1?suf:'');if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
+
+
+$('#mq').innerHTML=Array(2).fill(['Cuts','Colour','Braids','Beard','Nails','Styling'].map(t=>`<span>${t}</span>`).join('')).join('');
+const P={Hair:[['Haircut and style','Wash, cut and blow dry',1500,60],['Braids','Box braids or cornrows, hair included',3500,180],['Colour','Full colour with a gloss finish',4000,120],['Treatment','Deep conditioning and scalp massage',1200,45]],
+Barber:[['Classic cut','Clippers and scissors, hot towel finish',600,30],['Beard trim','Shape, line up and beard oil',400,20],['Cut and beard','The full works',900,45],['Kids cut','Under 12s',400,25]],
+Nails:[['Manicure','Shape, cuticle care and polish',800,40],['Gel nails','Long-lasting gel colour',1500,60],['Pedicure','Soak, scrub, massage and polish',1200,50]]};
+const G=Object.keys(P);$('#tabs').innerHTML=G.map((g,i)=>`<button type="button" role="tab" id="g${i}" aria-selected="${i==0}">${g}</button>`).join('');
+const showP=i=>{$$('#tabs button').forEach((b,j)=>b.setAttribute('aria-selected',j==i));$('#plist').setAttribute('aria-labelledby','g'+i);$('#plist').innerHTML=P[G[i]].map((p,j)=>`<div class="pr" style="animation-delay:${j*.06}s"><h3>${p[0]}</h3><i aria-hidden="true"></i><b>KES ${p[2].toLocaleString()}</b><small>${p[1]} · ${p[3]} min</small></div>`).join('')};
+$('#tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)showP(+b.id.slice(1))});showP(0);
+const all=G.flatMap(g=>P[g]);
+$('#sv').innerHTML=all.slice(0,8).map((p,i)=>`<label><input type="radio" name="sv" id="sv${i}" value="${i}"><span>${p[0]}</span></label>`).join('');
+const face=(s,h)=>`<svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="30" fill="#2c2223"/><circle cx="30" cy="27" r="13" fill="${s}"/><path d="M16 26 q14 -22 28 0 q-4 -10 -14 -10 q-10 0 -14 10z" fill="${h}"/><path d="M12 60 q18 -26 36 0z" fill="#efb8b0"/></svg>`;
+const S=[['Any stylist','#a0705a','#1a1112'],['Stylist one','#7b4b36','#1a1112'],['Stylist two','#5a3420','#2a1d17']];
+$('#sy').innerHTML=S.map((s,i)=>`<label><input type="radio" name="sy" id="sy${i}" value="${s[0]}" ${i==0?'checked':''}><span>${face(s[1],s[2])}${s[0]}</span></label>`).join('');
+const days=[];for(let i=0;i<6;i++){const d=new Date();d.setDate(d.getDate()+i);days.push(d)}
+$('#dy').innerHTML=days.map((d,i)=>`<label><input type="radio" name="dy" id="dy${i}" value="${d.toDateString()}" ${i==0?'checked':''}><span>${i==0?'Today':d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric'})}</span></label>`).join('');
+const T=['9:00','10:30','12:00','1:30','3:00','4:30','6:00'];
+const drawT=()=>{const di=+($('#dy input:checked')?.id.slice(2)||0);$('#tm').innerHTML=T.map((t,i)=>`<label><input type="radio" name="tm" id="tm${i}" value="${t}" ${(i+di)%4==1?'disabled':''}><span>${t}</span></label>`).join('')};drawT();
+$('#dy').addEventListener('change',drawT);
+const upd=()=>{const s=$('#sv input:checked');if(!s){$('#sumT').textContent='Choose a service';$('#sumP').textContent='KES 0';return}const p=all[+s.value];$('#sumT').textContent=`${p[0]}, ${p[3]} min`;$('#sumP').textContent='KES '+p[2].toLocaleString()};
+$('#bf').addEventListener('change',upd);
+$('#bf').addEventListener('submit',e=>{e.preventDefault();const o=$('#bok');if(!$('#sv input:checked'))return o.textContent='Please choose a service.';if(!$('#tm input:checked'))return o.textContent='Please choose a time.';if(!$('#bn').value.trim()){$('#bn').focus();return o.textContent='Please add your name.'}
+o.textContent=`Booked: ${all[+$('#sv input:checked').value][0]} at ${$('#tm input:checked').value}. This is a template, so nothing was sent.`});
+
+watch();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
