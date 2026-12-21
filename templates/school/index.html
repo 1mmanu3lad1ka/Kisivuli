@@ -55,8 +55,8 @@ header.sc{background:rgba(255,255,255,.92);backdrop-filter:blur(12px);color:var(
 .ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
 .art{position:relative;aspect-ratio:1;max-width:540px;width:100%;justify-self:center}
 .art svg{width:100%;height:100%;overflow:visible}
-.orbit{transform-origin:270px 280px;animation:or 26s linear infinite}
-.orbit>g{transform-box:fill-box;transform-origin:center;animation:or 26s linear infinite reverse}
+.orbit{transform-box:view-box;transform-origin:270px 280px;animation:or 26s linear infinite}
+.orbit .ic{transform-box:fill-box;transform-origin:center;animation:or 26s linear infinite reverse}
 @keyframes or{to{transform:rotate(360deg)}}
 .cap{animation:cap 4s ease-in-out infinite}@keyframes cap{50%{transform:translateY(-14px) rotate(-4deg)}}
 .page{transform-origin:270px 330px;animation:flip 4s ease-in-out infinite}
@@ -143,9 +143,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;
 <div class="art in1" style="animation-delay:.2s" aria-hidden="true">
 <svg viewBox="0 0 540 540">
 <circle cx="270" cy="280" r="200" fill="#fff" opacity=".08"/><circle cx="270" cy="280" r="140" fill="#fff" opacity=".08"/>
-<g class="orbit"><g transform="translate(70 270)"><circle r="34" fill="#ffc94a"/><path d="M-12 -12 l24 24 M12 -12 l-24 24" stroke="#151f72" stroke-width="5" stroke-linecap="round"/></g>
-<g transform="translate(430 200)"><circle r="30" fill="#7fd3ff"/><ellipse rx="20" ry="8" fill="none" stroke="#151f72" stroke-width="3"/><ellipse rx="20" ry="8" fill="none" stroke="#151f72" stroke-width="3" transform="rotate(60)"/><ellipse rx="20" ry="8" fill="none" stroke="#151f72" stroke-width="3" transform="rotate(-60)"/></g>
-<g transform="translate(360 470)"><circle r="28" fill="#ff6b4a"/><path d="M-10 10 l18 -18 l4 4 l-18 18 z" fill="#fff"/></g></g>
+<g class="orbit"><g transform="translate(70 270)"><g class="ic"><circle r="34" fill="#ffc94a"/><path d="M-12 -12 l24 24 M12 -12 l-24 24" stroke="#151f72" stroke-width="5" stroke-linecap="round"/></g></g>
+<g transform="translate(430 200)"><g class="ic"><circle r="30" fill="#7fd3ff"/><ellipse rx="20" ry="8" fill="none" stroke="#151f72" stroke-width="3"/><ellipse rx="20" ry="8" fill="none" stroke="#151f72" stroke-width="3" transform="rotate(60)"/><ellipse rx="20" ry="8" fill="none" stroke="#151f72" stroke-width="3" transform="rotate(-60)"/></g></g>
+<g transform="translate(360 470)"><g class="ic"><circle r="28" fill="#ff6b4a"/><path d="M-10 10 l18 -18 l4 4 l-18 18 z" fill="#fff"/></g></g></g>
 <path d="M120 330 Q195 300 270 330 Q345 300 420 330 L420 440 Q345 410 270 440 Q195 410 120 440Z" fill="#fff"/>
 <path d="M270 330 V440" stroke="#d6dbf5" stroke-width="3"/>
 <path class="page" d="M270 330 Q340 302 410 328 L410 432 Q340 406 270 434Z" fill="#eef1ff"/>
@@ -200,7 +200,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');e.target.dispatchEvent(new Event('seen'));io.unobserve(e.target)}}),{threshold:.15});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');e.target.dispatchEvent(new Event('seen'));e.target.querySelectorAll('[data-n]').forEach(x=>x.dispatchEvent(new Event('seen')));io.unobserve(e.target)}}),{threshold:.15});
 const watch=()=>$$('.rv:not(.in)').forEach(el=>io.observe(el));
 {const pb=$('#pbar'),hd=document.querySelector('header');const onS=()=>{const m=document.documentElement.scrollHeight-innerHeight;if(pb)pb.style.transform=`scaleX(${m>0?scrollY/m:0})`;hd?.classList.toggle('sc',scrollY>30)};addEventListener('scroll',onS,{passive:true});onS()}
 if(!RM&&matchMedia('(hover:hover)').matches){document.addEventListener('pointermove',e=>{const m=e.target.closest('.mag');$$('.mag').forEach(x=>{if(x!=m)x.style.transform=''});if(m){const r=m.getBoundingClientRect();m.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.2}px,${(e.clientY-r.top-r.height/2)*.28}px)`}})}

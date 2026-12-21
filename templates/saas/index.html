@@ -196,7 +196,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');e.target.dispatchEvent(new Event('seen'));io.unobserve(e.target)}}),{threshold:.15});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');e.target.dispatchEvent(new Event('seen'));e.target.querySelectorAll('[data-n]').forEach(x=>x.dispatchEvent(new Event('seen')));io.unobserve(e.target)}}),{threshold:.15});
 const watch=()=>$$('.rv:not(.in)').forEach(el=>io.observe(el));
 {const pb=$('#pbar'),hd=document.querySelector('header');const onS=()=>{const m=document.documentElement.scrollHeight-innerHeight;if(pb)pb.style.transform=`scaleX(${m>0?scrollY/m:0})`;hd?.classList.toggle('sc',scrollY>30)};addEventListener('scroll',onS,{passive:true});onS()}
 if(!RM&&matchMedia('(hover:hover)').matches){document.addEventListener('pointermove',e=>{const m=e.target.closest('.mag');$$('.mag').forEach(x=>{if(x!=m)x.style.transform=''});if(m){const r=m.getBoundingClientRect();m.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.2}px,${(e.clientY-r.top-r.height/2)*.28}px)`}})}
