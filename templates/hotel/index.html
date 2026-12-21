@@ -52,7 +52,7 @@ header.sc{background:rgba(247,243,236,.92);backdrop-filter:blur(12px);color:var(
 .hero p{max-width:40ch;font-size:19px;opacity:.92}
 .w1{animation:wv 7s ease-in-out infinite alternate}.w2{animation:wv 9s ease-in-out infinite alternate-reverse}.w3{animation:wv 11s ease-in-out infinite alternate}
 @keyframes wv{to{transform:translateX(-60px)}}
-.palm{transform-origin:120px 560px;animation:pm 5s ease-in-out infinite}@keyframes pm{50%{transform:rotate(3deg)}}
+.palm{transform-box:fill-box;transform-origin:50% 100%;animation:pm 5s ease-in-out infinite}@keyframes pm{50%{transform:rotate(3deg)}}
 .glint{animation:gt 3s ease-in-out infinite}@keyframes gt{50%{opacity:.2}}
 .bk{position:absolute;left:14px;right:14px;bottom:28px;margin:0 auto;max-width:1196px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;gap:6px;background:#fff;color:var(--ink);border-radius:26px;padding:8px;box-shadow:0 40px 80px -30px rgba(0,0,0,.5)}
 .bk button.f{display:grid;text-align:left;border:0;background:none;padding:8px 16px;border-radius:18px;min-height:56px;transition:background .2s}
@@ -136,7 +136,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
 <rect class="glint" x="900" y="540" width="160" height="6" rx="3" fill="#fff3dc" opacity=".7"/><rect class="glint" x="940" y="570" width="90" height="5" rx="3" fill="#fff3dc" opacity=".6" style="animation-delay:-1.5s"/>
 <g class="w2"><path d="M-100 620 Q250 590 600 620 T1300 620 T2000 620 V900 H-100Z" fill="#1a6a7a"/></g>
 <g class="w1"><path d="M-100 730 Q300 700 700 735 T1500 730 T2100 730 V900 H-100Z" fill="#ead9bd"/></g>
-<g class="palm"><path d="M120 900 C130 760 150 640 190 560" stroke="#3b2b20" stroke-width="16" fill="none" stroke-linecap="round"/><g fill="#1f4f3a"><path d="M190 560 C250 520 320 530 360 570 C300 550 240 555 190 560Z"/><path d="M190 560 C160 500 100 480 40 500 C100 510 150 530 190 560Z"/><path d="M190 560 C220 490 280 460 330 470 C270 490 230 520 190 560Z"/><path d="M190 560 C150 530 90 540 50 580 C100 560 150 555 190 560Z"/></g></g>
+<g transform="translate(1440 0) scale(-1 1)"><g class="palm"><path d="M120 900 C130 760 150 640 190 560" stroke="#3b2b20" stroke-width="16" fill="none" stroke-linecap="round"/><g fill="#1f4f3a"><path d="M190 560 C250 520 320 530 360 570 C300 550 240 555 190 560Z"/><path d="M190 560 C160 500 100 480 40 500 C100 510 150 530 190 560Z"/><path d="M190 560 C220 490 280 460 330 470 C270 490 230 520 190 560Z"/><path d="M190 560 C150 530 90 540 50 580 C100 560 150 555 190 560Z"/></g></g></g>
 </svg>
 <div class="wrap">
 <h1 class="in1">Wake up to the <br>sound of the sea</h1>
