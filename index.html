@@ -236,6 +236,35 @@
   .footer-logo span { color: var(--accent); }
   footer p { font-size: 0.82rem; color: var(--muted); }
 
+
+  /* What I can do: showcase button and template gallery */
+  .hero-btns { flex-wrap: wrap; }
+  .btn-showcase { position: relative; display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.85rem 2rem; border-radius: 0.5rem; font-weight: 600; font-size: 0.95rem; text-decoration: none; color: var(--text); background: var(--card); isolation: isolate; overflow: hidden; transition: transform 0.25s, box-shadow 0.25s; }
+  .btn-showcase::before { content: ''; position: absolute; inset: -2px; z-index: -2; background: conic-gradient(from var(--a, 0deg), var(--accent), var(--accent2), var(--accent3), var(--accent)); animation: spinA 4s linear infinite; }
+  .btn-showcase::after { content: ''; position: absolute; inset: 1.5px; z-index: -1; background: var(--card); border-radius: calc(0.5rem - 1px); }
+  .btn-showcase:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(91,108,255,0.3); }
+  .btn-showcase svg { animation: nudge 1.6s ease-in-out infinite; }
+  @property --a { syntax: '<angle>'; initial-value: 0deg; inherits: false; }
+  @keyframes spinA { to { --a: 360deg; } }
+  @keyframes nudge { 50% { transform: translateY(3px); } }
+  .showcase-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; margin-top: 3rem; }
+  .tpl { background: var(--card); border: 1px solid var(--border); border-radius: 1rem; overflow: hidden; transition: transform 0.35s, border-color 0.35s, box-shadow 0.35s; display: flex; flex-direction: column; }
+  .tpl:hover { transform: translateY(-6px); border-color: rgba(0,229,160,0.3); box-shadow: 0 24px 50px -20px rgba(0,0,0,0.6); }
+  .tpl-screen { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: var(--surface); border-bottom: 1px solid var(--border); }
+  .tpl-screen .bar { position: absolute; inset: 0 0 auto; height: 26px; background: #22222f; display: flex; align-items: center; gap: 6px; padding: 0 10px; z-index: 2; }
+  .tpl-screen .bar i { width: 9px; height: 9px; border-radius: 50%; background: #444457; }
+  .tpl-screen .bar i:nth-child(1) { background: #ff6b6b; } .tpl-screen .bar i:nth-child(2) { background: #f5c451; } .tpl-screen .bar i:nth-child(3) { background: #00e5a0; }
+  .tpl-screen iframe { position: absolute; top: 26px; left: 0; width: 400%; height: calc((100% - 26px) * 4); border: 0; transform: scale(0.25); transform-origin: 0 0; pointer-events: none; background: #fff; }
+  .tpl-body { padding: 1.4rem 1.5rem 1.6rem; display: flex; flex-direction: column; gap: 0.6rem; flex: 1; }
+  .tpl-body h3 { font-family: 'Syne', sans-serif; font-size: 1.15rem; font-weight: 700; }
+  .tpl-body p { font-size: 0.88rem; color: var(--muted); line-height: 1.6; }
+  .tpl-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .tpl-tags span { font-size: 0.75rem; padding: 0.25rem 0.7rem; border-radius: 2rem; background: rgba(0,229,160,0.08); color: var(--accent); border: 1px solid rgba(0,229,160,0.2); }
+  .tpl-link { margin-top: auto; padding-top: 0.6rem; color: var(--accent); font-weight: 600; text-decoration: none; display: inline-flex; align-items: center; gap: 0.4rem; min-height: 44px; }
+  .tpl-link:hover { text-decoration: underline; }
+  @media (max-width: 800px) { .showcase-grid { grid-template-columns: 1fr; } }
+  @media (prefers-reduced-motion: reduce) { .btn-showcase::before, .btn-showcase svg { animation: none; } }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
   .reveal.visible { opacity: 1; transform: none; }
   @keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: none; } }
@@ -285,6 +314,7 @@
     <li><a href="#skills">Skills</a></li>
     <li><a href="#services">Services</a></li>
     <li><a href="#projects">Projects</a></li>
+    <li><a href="#what-i-can-do">What I Can Do</a></li>
     <li><a href="#experience">Experience</a></li>
     <li><a href="#contact">Contact</a></li>
   </ul>
@@ -308,6 +338,10 @@
       <a href="#contact" class="btn-primary">
         <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.64A2 2 0 012 1h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
         Get In Touch
+      </a>
+      <a href="#what-i-can-do" class="btn-showcase">
+        <span>See what I can do</span>
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
       </a>
       <a href="#projects" class="btn-outline">
         View My Work
@@ -396,6 +430,50 @@
     <div class="skill-card reveal"><div class="skill-icon">✅</div><div class="timeline-meta">In progress</div><h3>Website accessibility checklist</h3><p>A plain-language checklist that helps NGOs and small businesses check whether their website works for people with disabilities, drawn from my NGO projects. Get in touch for an accessibility review of your site in the meantime.</p></div>
     <div class="skill-card reveal"><div class="skill-icon">🏥</div><div class="timeline-meta">Hospital website · 2026</div><h3>Hopkins Crescent Hospital appointment booking</h3><p>A book-an-appointment section for the website of Hopkins Crescent Hospital in Bungoma, so patients can request a visit online instead of calling or queuing at the front desk.</p></div>
     <div class="skill-card reveal"><div class="skill-icon">🧾</div><div class="timeline-meta">Windows app · In progress · 2026</div><h3>Insurance claim filler</h3><p>A Windows app that saves a hospital billing desk from retyping insurance claims. It reads scanned invoices with OCR, or takes CSV and Excel exports, checks the totals, then fills the LCT Africa provider portal in Chrome. Staff review and submit every claim. Built in Python with Playwright and Tesseract. M-TIBA support is next.</p></div>
+  </div>
+</section>
+
+<section id="what-i-can-do" style="padding-top:5rem;">
+  <div class="section-tag">Live Demos</div>
+  <h2>What I Can Do</h2>
+  <p class="section-desc">Sample websites I designed and built to show the range of work I can do for you. Each one is fully animated, works on phones and is built with accessibility in mind. Open any demo to try it.</p>
+  <div class="showcase-grid">
+    <article class="tpl reveal">
+      <div class="tpl-screen" aria-hidden="true"><div class="bar"><i></i><i></i><i></i></div><iframe src="templates/ngo/index.html" title="" tabindex="-1" loading="lazy"></iframe></div>
+      <div class="tpl-body">
+        <h3>Tumaini Bridge</h3>
+        <div class="tpl-tags"><span>NGO and charity</span><span>Animated counters</span><span>Donation picker</span><span>Accessibility toolbar</span></div>
+        <p>A warm, illustrated site for a community organisation, with a built-in accessibility toolbar for text size, contrast and motion.</p>
+        <a class="tpl-link" href="templates/ngo/index.html" target="_blank" rel="noopener">Open the live demo <span aria-hidden="true">→</span><span class="sr-only"> of Tumaini Bridge (opens in a new tab)</span></a>
+      </div>
+    </article>
+    <article class="tpl reveal">
+      <div class="tpl-screen" aria-hidden="true"><div class="bar"><i></i><i></i><i></i></div><iframe src="templates/fashion/index.html" title="" tabindex="-1" loading="lazy"></iframe></div>
+      <div class="tpl-body">
+        <h3>Mawimbi Studio</h3>
+        <div class="tpl-tags"><span>Clothing brand shop</span><span>3D tilt</span><span>Product filters</span><span>Shopping cart</span></div>
+        <p>A bold online store with a 3D tilting product, colour swatches, an add-to-bag animation and a slide-out cart.</p>
+        <a class="tpl-link" href="templates/fashion/index.html" target="_blank" rel="noopener">Open the live demo <span aria-hidden="true">→</span><span class="sr-only"> of Mawimbi Studio (opens in a new tab)</span></a>
+      </div>
+    </article>
+    <article class="tpl reveal">
+      <div class="tpl-screen" aria-hidden="true"><div class="bar"><i></i><i></i><i></i></div><iframe src="templates/clinic/index.html" title="" tabindex="-1" loading="lazy"></iframe></div>
+      <div class="tpl-body">
+        <h3>Lumen Family Clinic</h3>
+        <div class="tpl-tags"><span>Hospital or clinic</span><span>Heartbeat animation</span><span>Booking flow</span><span>Service tabs</span></div>
+        <p>A calm, modern clinic site with a live open-now badge and a four-step appointment booking form.</p>
+        <a class="tpl-link" href="templates/clinic/index.html" target="_blank" rel="noopener">Open the live demo <span aria-hidden="true">→</span><span class="sr-only"> of Lumen Family Clinic (opens in a new tab)</span></a>
+      </div>
+    </article>
+    <article class="tpl reveal">
+      <div class="tpl-screen" aria-hidden="true"><div class="bar"><i></i><i></i><i></i></div><iframe src="templates/studio/index.html" title="" tabindex="-1" loading="lazy"></iframe></div>
+      <div class="tpl-body">
+        <h3>Kito Atelier</h3>
+        <div class="tpl-tags"><span>Premium studio or brand</span><span>Parallax</span><span>Scroll gallery</span><span>Before and after</span></div>
+        <p>An elegant dark site for an interior or design studio, with parallax, a horizontal scrolling gallery and a before-and-after slider.</p>
+        <a class="tpl-link" href="templates/studio/index.html" target="_blank" rel="noopener">Open the live demo <span aria-hidden="true">→</span><span class="sr-only"> of Kito Atelier (opens in a new tab)</span></a>
+      </div>
+    </article>
   </div>
 </section>
 
@@ -559,4 +637,4 @@
   });
 </script>
 </body>
-</html>
+</html>
